@@ -212,7 +212,7 @@ pipeline {
                         echo "Application health check failed!"
 
                         docker compose -f \
-                        /home/ubuntu/StudentManagementSystem/docker-compose.yaml logs --tail=50
+                        /home/ubuntu/StudentManagementSystem2/docker-compose.yaml logs --tail=50
 
                         exit 1
 
