@@ -45,12 +45,12 @@ pipeline {
 
                     echo "Checking project files..."
 
-                    test -f docker-compose.yml
+                    test -f docker-compose.yaml
                     test -f backend/Dockerfile
                     test -f frontend/Dockerfile
                     test -f database/init.sql
                     test -f nginx/nginx.conf
-                    test -f monitoring/prometheus/prometheus.yml
+                    test -f monitoring/Prometheus/prometheus.yml
 
                     echo "All required project files found."
                 '''
@@ -212,7 +212,7 @@ pipeline {
                         echo "Application health check failed!"
 
                         docker compose -f \
-                        /home/ubuntu/StudentManagementSystem/docker-compose.yml logs --tail=50
+                        /home/ubuntu/StudentManagementSystem/docker-compose.yaml logs --tail=50
 
                         exit 1
 
