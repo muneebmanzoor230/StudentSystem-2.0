@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <span>Student<span class="green">Hub</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-view="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-view="students">
+                <span>♙</span> All Students
+            </a>
+            <a href="#" class="nav-link" data-view="add">
+                <span>＋</span> Add Student
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+                <p>Manage your students and academic records.</p>
+            </div>
+            <div class="top-actions">
+                <span class="status"><span class="dot"></span> Frontend Online</span>
+                <button class="primary-btn" id="headerAdd">+ Add Student</button>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboardView" class="view">
+
+            <div class="welcome">
+                <div>
+                    <h2>Welcome back, Administrator! 👋</h2>
+                    <p>Here's what's happening with your students today.</p>
+                </div>
+                <span class="welcome-icon">🎓</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green-bg">♙</div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue-bg">✓</div>
+                    <p>Active Students</p>
+                    <h2 id="activeStudents">0</h2>
+                    <small>Currently active</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange-bg">▤</div>
+                    <p>Courses</p>
+                    <h2 id="totalCourses">0</h2>
+                    <small>Unique courses</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple-bg">＋</div>
+                    <p>New Students</p>
+                    <h2 id="newStudents">0</h2>
+                    <small>Added this month</small>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Recent Students</h3>
+                        <p>Latest registered students</p>
+                    </div>
+                    <button class="outline-btn" id="viewAll">View All</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Students -->
+        <section id="studentsView" class="view hidden">
+            <div class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>All Students</h3>
+                        <p>Manage your student records.</p>
+                    </div>
+                    <button class="primary-btn" id="listAdd">+ Add Student</button>
+                </div>
+
+                <input type="text" id="searchInput"
+                    placeholder="Search by name, email or course..."
+                    class="search-input">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add/Edit Student -->
+        <section id="addView" class="view hidden">
+            <div class="content-card form-card">
+                <div class="section-heading">
+                    <div>
+                        <h3 id="formHeading">Register New Student</h3>
+                        <p>Enter student information below.</p>
+                    </div>
+                </div>
+
+                <form id="studentForm">
+                    <input type="hidden" id="studentId">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="name"
+                                placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email"
+                                placeholder="Enter email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="phone"
+                                placeholder="Enter phone number" required
+                                pattern="[0-9]{10}" maxlength="10">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course *</label>
+                            <select id="course" required>
+                                <option value="">Select Course</option>
+                                <option>Python Development</option>
+                                <option>Data Science</option>
+                                <option>AWS Cloud Computing</option>
+                                <option>DevOps Engineering</option>
+                                <option>Web Development</option>
+                                <option>ASP.NET Development</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Enrollment Date *</label>
+                            <input type="date" id="enrollmentDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="status">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="outline-btn"
+                            id="cancelForm">Cancel</button>
+                        <button type="submit" class="primary-btn"
+                            id="saveButton">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            StudentHub © 2026 | Student Management System
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
