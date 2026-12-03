@@ -10,7 +10,7 @@ pipeline {
 
     environment {
 
-        EC2_HOST =  54.252.148.124
+        EC2_HOST =  '54.252.148.124'
 
         EC2_USER = 'ubuntu'
 
