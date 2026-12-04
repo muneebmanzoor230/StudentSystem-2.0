@@ -10,7 +10,7 @@ pipeline {
 
     environment {
 
-        EC2_HOST =  '54.252.148.124'
+        EC2_HOST =  '3.27.156.96'
 
         EC2_USER = 'ubuntu'
 
@@ -26,7 +26,7 @@ pipeline {
 
             steps {
 
-                echo 'Checking out Student Management System'
+                echo 'Checking out Student Management System 2'
 
                 checkout scm
 
