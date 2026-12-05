@@ -43,6 +43,8 @@ services:
 
   db:
     image: mysql:8.4
+    env_file:
+      - .env
     container_name: student-db
     restart: unless-stopped
     environment:
